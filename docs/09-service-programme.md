@@ -103,7 +103,7 @@ ROLLBACK            →  ws_op + ws_prepared löschen  „verwerfen"
 ```
 
 Den vollständigen `Workspace` findest du in
-[services.py](file:///Users/alexeyziganow/Projekte/dpl_appc/prototype/services.py).
+[services.py](https://github.com/simplytest/amplex/blob/main/prototype/services.py).
 
 ## Mehrere Module pro System
 
@@ -187,7 +187,7 @@ class InventoryServer:
 
 ## Read-only Module
 
-Bekannt ein Programm `sync NONE`, nimmt es **nicht** an 2PC teil: die Runtime
+Hat ein Programm `sync NONE`, nimmt es **nicht** an 2PC teil: die Runtime
 lässt das Stagen weg und antwortet direkt. Der Sync-Level steht am Programm im
 Contract (Suffix `sync NONE`) und kann den System-Wert überschreiben:
 

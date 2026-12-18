@@ -63,16 +63,10 @@ CREATE TABLE tx_participants (
     PRIMARY KEY (tx_id, participant_sys)
 );
 
--- 3) Undo-Log: lokale Änderungen VOR deren Anwendung (Participant-Sicht)
-CREATE TABLE local_undo (
-    lsn        INTEGER PRIMARY KEY AUTOINCREMENT,
-    tx_id      TEXT NOT NULL,
-    undo_json  TEXT NOT NULL,            -- Beschreibung zum Rückgängigmachen
-    created_at INTEGER NOT NULL
-);
+-- 3) Kein generisches Undo-Log: das Rückgängigmachen liegt im Fach-Adapter
+--    (siehe Hinweis unten) – das WAL hält nur Zustand und Votes.
 
 CREATE INDEX idx_tx_log_state ON tx_log(state);
-CREATE INDEX idx_undo_tx      ON local_undo(tx_id);
 ```
 
 ```{admonition} Rollen-Hinweis
@@ -81,6 +75,16 @@ Ein Knoten kann zu *einer* Transaktion sowohl `COORD` (nach unten) als auch
 `PART` (nach oben) sein – genau die inneren Knoten des Baums aus
 {doc}`11-grundlagen-2pc`. `tx_log.role` hält die **lokal dominante** Rolle; die
 Tabelle `tx_participants` existiert nur, wenn der Knoten auch Koordinator ist.
+```
+
+```{admonition} Hinweis zur Umsetzung (Prototyp)
+:class: note
+Der Code (`prototype/syncpoint/wal.py`) verwendet die Tabellennamen `tx` und
+`part` (statt `tx_log`/`tx_participants`) sowie die Spalten `parent_sysid`,
+`decision` und `attention`; der Vote steht in `part.acked`. Ein **generisches**
+Undo-Log gibt es nicht – das Rückgängigmachen (Undo) implementiert der
+**Fach-Adapter** (`prototype/services.py`, idempotentes `rollback()`), nicht das
+WAL. Das WAL hält nur den Transaktionszustand und die Teilnehmer-Votes.
 ```
 
 ## Die Write-Ahead-Regel
@@ -146,7 +150,7 @@ Eskalation stehen in {doc}`13-timeout-eskalation`.
 
 ### Retry- und Backoff-Policy
 
-- Intervall: **1s → 2s → 5s → 30s → 60s** (Cap).
+- Intervall: **1s → 2s → 5s → 10s → 30s → 60s** (Cap).
 - Nach Erreichen einer **Eskalationsgrenze** (z. B. 15 min) bleibt der Zustand,
   zusätzlich wird ein `NEEDS_ATTENTION`-Flag gesetzt → Alarm an die Control Plane.
 - **Niemals** wird ein Timeout zur endgültigen Entscheidung. Ein Timeout löst nur
@@ -177,8 +181,8 @@ sequenceDiagram
 
 - Jede Steuernachricht trägt die `tx_id`; der Empfänger prüft `tx_log.state`:
   - bereits `DONE` → **nicht erneut anwenden**, denselben `ACK` erneut senden.
-- Der Undo-Eintrag einer bereits verworfenen Transaktion wird **nicht doppelt**
-  angewandt (`local_undo` wird bei `DONE` konsumiert und gelöscht).
+- Das Rückgängigmachen einer bereits verworfenen Transaktion wird **nicht doppelt**
+  angewandt (der Fach-Adapter rollt idempotent zurück).
 - Ergebnis: ein doppelt gesendeter `COMMIT` ist **wirkungsgleich** → **I6**.
 
 Das ist der Grund, warum Retries nach einem verlorenen `ACK` gefahrlos sind.

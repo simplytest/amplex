@@ -24,7 +24,7 @@ cd prototype
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 
-Erwartete Ausgabe (Auszug): `Ran 58 tests ... OK`.
+Erwartete Ausgabe (Auszug): `Ran 76 tests ... OK`.
 
 ```{admonition} Warum stdlib-only?
 :class: note

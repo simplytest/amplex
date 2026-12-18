@@ -190,10 +190,10 @@ die Protokoll-Nachricht `REGISTRY` mit seinen Modulen und Programmen.
   - Beispiel (`inventory`)
 * - **Soll**
   - Contract (`system_programs`)
-  - `ReserveStock, RecordMovement`
+  - `ReserveStock, RecordMovement, ReadStock`
 * - **Ist**
   - laufendes System (`REGISTRY`)
-  - `ReserveStock, RecordMovement`
+  - `ReserveStock, RecordMovement, ReadStock`
 ```
 
 Die **Differenz ist Drift** – z. B. ein System, das laut Contract ein Programm
@@ -210,7 +210,7 @@ Registry (Port 8080, Peers: billing, inventory, shipping)
 SYSID            erwartet (Contract)      live (System)            Drift
 ----------------------------------------------------------------------------------------
 billing          CreateInvoice            CreateInvoice            ok
-inventory        ReserveStock, RecordMovement  ReserveStock, RecordMovement  ok
+inventory        ReserveStock, RecordMovement, ReadStock  ReserveStock, RecordMovement, ReadStock  ok
 shipping         CreateShipment           CreateShipment           ok
 
 Ergebnis: keine Drift

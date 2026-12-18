@@ -47,7 +47,7 @@ ausschließlich das **lokale Runtime-SDK** (Unix-Socket / Named Pipe / localhost
 
 ---
 
-## 3. Grammatik (EBNF, Entwurf)
+## 3. Grammatik (EBNF)
 
 ```ebnf
 contract   = system+ ;
@@ -61,8 +61,9 @@ timeout_decl = "timeout" "=" DURATION ;
 type_decl    = ( "message" | "state" ) IDENT "{" field* "}" ;
 field        = TYPE IDENT ;
 
-operation    = "operation" IDENT "(" params? ")" "->" "(" results? ")"
+operation    = "operation" IDENT "(" params? ")" "->" results
                ( "sync" sync_value | "compensate" IDENT )* ;
+results      = TYPE | "(" (TYPE ("," TYPE)*)? ")" ;
 sync_value   = "NONE" | "CONFIRM" | "2PC" ;
 params       = param ("," param)* ;
 param        = TYPE IDENT ;
@@ -73,7 +74,7 @@ IDENT  = letter (letter | digit | "_")* ;
 DURATION = digits ("ms" | "s" | "m") ;
 ```
 
-> `sync` ist ein **optionaler** op-genauer Sync-Level (Entwurf E1, siehe
+> `sync` ist ein **optionaler** op-genauer Sync-Level (siehe
 > [`appc-erweiterungen.md`](./appc-erweiterungen.md) §2): fehlt er, erbt die
 > Operation den System-Wert (`sync_decl`). `2PC` macht das Ziel zum
 > Voll-Teilnehmer, `CONFIRM` zu einer Sync-Bar (durabel, kein Rückroll), `NONE`

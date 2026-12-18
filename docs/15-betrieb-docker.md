@@ -61,7 +61,7 @@ Erwartet (wie in {doc}`14-beispiele`): ORD-1 `COMMIT` (Bestand sinkt), ORD-2
 
 ```{admonition} Image-Build generiert die Stubs
 :class: note
-Im [Dockerfile](file:///Users/alexeyziganow/Projekte/dpl_appc/prototype/Dockerfile)
+Im [Dockerfile](https://github.com/simplytest/amplex/blob/main/prototype/Dockerfile)
 werden die Client-Stubs **beim Bauen** erzeugt:
 
 `RUN python -m txidl gen --kind client --package --out gen idl/*.txidl`

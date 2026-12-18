@@ -59,21 +59,23 @@ CREATE TABLE tx_participants (
     PRIMARY KEY (tx_id, participant_sys)
 );
 
--- 3) Undo-Log: lokale Änderungen VOR deren Anwendung (Participant-Sicht)
-CREATE TABLE local_undo (
-    lsn        INTEGER PRIMARY KEY AUTOINCREMENT,
-    tx_id      TEXT NOT NULL,
-    undo_json  TEXT NOT NULL,            -- Beschreibung zum Rückgängigmachen
-    created_at INTEGER NOT NULL
-);
+-- 3) Kein generisches Undo-Log: das Rückgängigmachen liegt im Fach-Adapter
+--    (siehe Hinweis unten) – das WAL hält nur Zustand und Votes.
 
 CREATE INDEX idx_tx_log_state ON tx_log(state);
-CREATE INDEX idx_undo_tx      ON local_undo(tx_id);
 ```
 
 > **Rollen-Hinweis:** Ein Knoten kann zu *einer* Tx sowohl `COORD` (nach unten) als auch
 > `PART` (nach oben) sein. `tx_log.role` hält die lokal dominante Rolle; die
 > Kind-Tabelle `tx_participants` existiert nur, wenn er auch Koordinator ist.
+
+> **Hinweis zur Umsetzung (Prototyp).** `prototype/syncpoint/wal.py` verwendet die
+> Tabellennamen `tx` und `part` (statt `tx_log`/`tx_participants`) sowie die
+> Spalten `parent_sysid`, `decision` und `attention`; der Vote-Wert steht in
+> `part.acked`. Ein **generisches** Undo-Log gibt es nicht – das Rückgängigmachen
+> (Undo) implementiert der **Fach-Adapter** (`prototype/services.py`, idempotentes
+> `rollback()`), nicht das WAL. Das WAL hält nur den Transaktionszustand und die
+> Teilnehmer-Votes.
 
 ---
 

@@ -8,6 +8,9 @@ venv/
 # Sphinx-Build-Ausgabe (wird in CI neu erzeugt)
 docs/_build/
 
+# Generierte Artefakte (von `txidl` aus den .txidl-Contracts erzeugt)
+prototype/gen/
+
 # Laufzeit-Daten (WAL/Stores der Beispiele & Dienste)
 *.db
 *.sqlite

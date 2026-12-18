@@ -40,16 +40,20 @@ sortiert.
 `NONE` (kein Syncpoint), `CONFIRM` (Empfänger bestätigt Verantwortungsübernahme),
 `SYNCLEVEL = 2` (volles Zwei-Phasen-Commit). Nur Level 2 nimmt am 2PC teil.
 
-**Heutiger Zustand.** Der Wert wird geparst
-([`parser.py`](../prototype/txidl/parser.py), [`ir.py`](../prototype/txidl/ir.py)),
-in `inspect`/Portal angezeigt – die Runtime liest ihn aber **nie**:
+**Zustand vor E1** (inzwischen umgesetzt). Der Wert wurde zwar geparst
+([`parser.py`](../prototype/txidl/parser.py), [`ir.py`](../prototype/txidl/ir.py))
+und in `inspect`/Portal angezeigt – die Runtime las ihn aber **nie**:
+`link`/`_dispatch` registrierte **immer** ein Child (jedes Ziel als
+Voll-Teilnehmer), `Node._prepare_subtree` fragte **immer** PREPARE. Die Doku in
+[`09-service-programme.md`](../docs/09-service-programme.md)
+(„`sync = NONE` lässt das Stagen sein") war damit noch nicht eingelöst.
 
-- [`Transaction.link → _dispatch`](../prototype/txruntime.py) registriert **immer**
-  ein Child → jedes Ziel wird Voll-Teilnehmer.
-- [`Node._prepare_subtree`](../prototype/syncpoint/runtime.py) fragt **immer** PREPARE.
-
-Die Doku in [`09-service-programme.md`](../docs/09-service-programme.md)
-(„`sync = NONE` lässt das Stagen sein") ist damit heute nicht eingelöst.
+**Umgesetzt (E1).** Parser/IR, die `SYNC_LEVELS`-Ableitung in
+[`deploy.py`](../prototype/txidl/deploy.py) und die Durchsetzung in
+[`txruntime.py`](../prototype/txruntime.py) (`link`/`_dispatch`) sowie in
+[`services.py`](../prototype/services.py) (CONFIRM-Sofort-Commit) sind aktiv –
+belegt durch `prototype/tests/test_txidl.py` und
+`prototype/tests/test_business_dx.py`.
 
 **Vorgeschlagenes Modell.**
 

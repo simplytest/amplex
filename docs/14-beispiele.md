@@ -51,8 +51,8 @@ Die Reise läuft **ohne** Docker, rein in-memory (die Container-Variante zeigt
   - `link(…)` über den Stub, `syncpoint()` als Klammer
 ```
 
-Die Schritte 1–3 zeigt [journey_services.py](file:///Users/alexeyziganow/Projekte/dpl_appc/docs/examples/journey_services.py),
-Schritte 4–5 zeigt [consumer_cli.py](file:///Users/alexeyziganow/Projekte/dpl_appc/docs/examples/consumer_cli.py).
+Die Schritte 1–3 zeigt [journey_services.py](https://github.com/simplytest/amplex/blob/main/docs/examples/journey_services.py),
+Schritte 4–5 zeigt [consumer_cli.py](https://github.com/simplytest/amplex/blob/main/docs/examples/consumer_cli.py).
 
 ## Schritt 1 – Contract schreiben (Anbieter)
 
@@ -77,9 +77,9 @@ python3 -m txidl check idl/*.txidl
 
 ```{admonition} Ein System, mehrere Programme
 :class: tip
-`INVENTORY` hostet **zwei** Programme (`ReserveStock`, `RecordMovement`). Ein
-System ist ein *Teilnehmer* an der Transaktion – egal, wie viele Module es
-hostet: ein Vote, ein gemeinsamer Rückweg.
+`INVENTORY` hostet **drei** Programme (`ReserveStock`, `RecordMovement`,
+`ReadStock`). Ein System ist ein *Teilnehmer* an der Transaktion – egal, wie
+viele Module es hostet: ein Vote, ein gemeinsamer Rückweg.
 ```
 
 ## Schritt 2 – Service-Programm implementieren (Anbieter)
@@ -244,8 +244,9 @@ In diesem Produkt ist der „Draht" HTTP/JSON; DPL und 2PC sind das Eigentliche.
 
 ## Schnelle Beispiele
 
-Die folgenden vier Beispiele liegen ebenfalls unter `docs/examples/` und laufen
-**ohne** Docker, rein in-memory. Sie sind die kürzeste Form jedes Gedankens.
+Die folgenden drei Beispiele liegen unter `docs/examples/` und laufen **ohne**
+Docker, rein in-memory. Sie sind die kürzeste Form jedes Gedankens. Hinzu kommt
+`app.py` in `prototype/` als Docker-Äquivalent.
 
 ```{list-table} Die Beispiele
 :header-rows: 1
@@ -420,11 +421,11 @@ Rechnung fehlt". Genau das ist der Zweck der Transaktionsklammer.
 
 Alle sind kompakt und kommentiert – lies sie als Ganzes:
 
-- [journey_services.py](file:///Users/alexeyziganow/Projekte/dpl_appc/docs/examples/journey_services.py) – die drei Systeme veröffentlichen
-- [consumer_cli.py](file:///Users/alexeyziganow/Projekte/dpl_appc/docs/examples/consumer_cli.py) – die CLI mit Stub (DPL + 2PC)
-- [hello_dpl.py](file:///Users/alexeyziganow/Projekte/dpl_appc/docs/examples/hello_dpl.py)
-- [read_only_dpl.py](file:///Users/alexeyziganow/Projekte/dpl_appc/docs/examples/read_only_dpl.py)
-- [order_demo.py](file:///Users/alexeyziganow/Projekte/dpl_appc/docs/examples/order_demo.py)
+- [journey_services.py](https://github.com/simplytest/amplex/blob/main/docs/examples/journey_services.py) – die drei Systeme veröffentlichen
+- [consumer_cli.py](https://github.com/simplytest/amplex/blob/main/docs/examples/consumer_cli.py) – die CLI mit Stub (DPL + 2PC)
+- [hello_dpl.py](https://github.com/simplytest/amplex/blob/main/docs/examples/hello_dpl.py)
+- [read_only_dpl.py](https://github.com/simplytest/amplex/blob/main/docs/examples/read_only_dpl.py)
+- [order_demo.py](https://github.com/simplytest/amplex/blob/main/docs/examples/order_demo.py)
 
 Alle machen denselben Trick importierbar:
 

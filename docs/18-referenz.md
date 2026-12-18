@@ -252,7 +252,7 @@ Zone Alpha = frei (Abbruch sicher). Zone Beta = gebunden (nie einseitig umkehren
 dpl_appc/
 ├── architecture/        5 festgeschriebene Spezifikationen (das „Warum")
 ├── docs/                diese Hilfe (Sphinx)
-│   ├── examples/        hello_dpl.py · read_only_dpl.py · order_demo.py
+│   ├── examples/        hello_dpl.py · read_only_dpl.py · order_demo.py · …
 │   └── 01…18-*.md       die Kapitel dieser Hilfe
 ├── prototype/           der Prototyp – komplett stdlib-only
 │   ├── syncpoint/       Protokoll-Kern: Node, WAL, Transport, Runtime

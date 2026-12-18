@@ -36,7 +36,7 @@ nur wenn du sie brauchst.
 2. `python3 -m txidl check idl/*.txidl` – Contracts prüfen
 3. `python3 -m txidl gen --kind client --package --out gen idl/*.txidl` – Stubs erzeugen
 4. `python3 -m txidl deploy --format env --out gen idl/*.txidl` – **Katalog** erzeugen
-5. `python3 docs/examples/hello_dpl.py` – erster Aufruf (ohne Docker)
+5. `cd .. && python3 docs/examples/hello_dpl.py` – erster Aufruf (ohne Docker)
 
 Wie das zusammenhängt, erklärt „{doc}`05-schnellstart`".
 ```
