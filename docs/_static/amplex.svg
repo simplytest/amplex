@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="80" height="80" role="img" aria-label="Amplex">
+  <g fill="none" stroke-width="7" stroke-linecap="round">
+    <path d="M22 10 C 7 18, 7 46, 22 54" stroke="#4C6FFF"/>
+    <path d="M42 10 C 57 18, 57 46, 42 54" stroke="#0BB5A3"/>
+  </g>
+  <circle cx="32" cy="32" r="5.5" fill="#FFB020"/>
+</svg>

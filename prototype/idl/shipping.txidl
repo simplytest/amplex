@@ -1,0 +1,8 @@
+// shipping.txidl – Beispiel-Contract (§4 des IDL-Vertrags).
+system SHIPPING {
+  sync = 2PC
+  timeout = 5s
+
+  message Shipment { string shipmentId, string carrier, string status }
+  operation CreateShipment(string orderId) -> Shipment
+}

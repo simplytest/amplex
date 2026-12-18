@@ -1,0 +1,50 @@
+# Multi-Knoten-Testumgebung (OrbStack / Docker Compose).
+# Kette: node-a -> node-b -> node-c  (A kennt nur B, B nur C).
+#
+# Start:      ./chaos.sh up
+# Zünden:     ./chaos.sh trigger node-a tx1
+# Faults:     ./chaos.sh kill node-c   /  ./chaos.sh partition node-c ...
+x-node: &node
+  build: .
+  restart: "no"        # Neustart steuern wir bewusst (Crash-Recovery-Demo)
+  networks: [syncnet]
+  environment: &env
+    SYNC_PORT: "8080"
+    SYNC_PEERS: node-a,node-b,node-c
+    # Kurze Retry-Kaskade für Tests: unerreichbares Kind wird schnell zu
+    # "keine Antwort" statt ~108 s zu blockieren. Leer = Produktions-Default.
+    SYNC_RETRY: "0,0.5,0.5"
+
+services:
+  node-a:
+    <<: *node
+    environment:
+      <<: *env
+      SYNC_ID: node-a
+      SYNC_CHILDREN: node-b
+    volumes: ["node-a-data:/data"]
+
+  node-b:
+    <<: *node
+    environment:
+      <<: *env
+      SYNC_ID: node-b
+      SYNC_CHILDREN: node-c
+    volumes: ["node-b-data:/data"]
+
+  node-c:
+    <<: *node
+    environment:
+      <<: *env
+      SYNC_ID: node-c
+      SYNC_CHILDREN: ""
+    volumes: ["node-c-data:/data"]
+
+volumes:
+  node-a-data:
+  node-b-data:
+  node-c-data:
+
+networks:
+  syncnet:
+    name: syncnet

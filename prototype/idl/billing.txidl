@@ -1,0 +1,8 @@
+// billing.txidl – Beispiel-Contract (§4 des IDL-Vertrags).
+system BILLING {
+  sync = 2PC
+  timeout = 5s
+
+  message Invoice { string invoiceId, decimal amount, string status }
+  operation CreateInvoice(string orderId, decimal amount) -> Invoice
+}

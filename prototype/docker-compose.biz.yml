@@ -1,0 +1,63 @@
+# Business-Demo: drei Fach-Services + eine App, die EINE Transaktion über alle
+# spannt. Getrennt von der Hierarchie-Demo (docker-compose.yml) über eigenes
+# Projekt (`name: biz`) und eigenes Netz.
+#
+# SYNC_PEERS und SYNC_CATALOG werden aus den `.txidl`-Contracts abgeleitet und
+# von `chaos.sh` in die Umgebung exportiert (`python -m txidl deploy`) – hier
+# stehen sie bewusst NICHT als Literale.
+#
+# Start:      ./chaos.sh biz-up        (erzeugt Deployment aus der IDL)
+# Demo:       ./chaos.sh biz-demo
+# Beenden:    ./chaos.sh biz-down
+name: biz
+
+x-svc: &svc
+  build: .
+  restart: "no"
+  networks: [biznet]
+  environment: &env
+    SYNC_PORT: "8080"
+    SYNC_PEERS: "${SYNC_PEERS:?Deployment fehlt – über ./chaos.sh biz-* starten}"
+    SYNC_RETRY: "0,0.5,0.5"
+
+services:
+  inventory:
+    <<: *svc
+    command: ["python", "service_main.py"]
+    environment:
+      <<: *env
+      SYNC_ID: inventory
+      SYNC_MODULES: "services:Inventory,services:InventoryLedger"
+
+  billing:
+    <<: *svc
+    command: ["python", "service_main.py"]
+    environment:
+      <<: *env
+      SYNC_ID: billing
+      SYNC_MODULES: "services:Billing"
+
+  shipping:
+    <<: *svc
+    command: ["python", "service_main.py"]
+    environment:
+      <<: *env
+      SYNC_ID: shipping
+      SYNC_MODULES: "services:Shipping"
+
+  # Der Aufrufer. Kein eigener Port nötig – er ist Wurzel-Koordinator und sendet nur.
+  # SYNC_CATALOG = Resource-Definition (Programm -> System), aus der IDL erzeugt.
+  # SYNC_LEVELS  = Sync-Level je Programm (Programm -> NONE|CONFIRM|2PC), E1.
+  app:
+    <<: *svc
+    command: ["python", "app.py"]
+    environment:
+      <<: *env
+      SYNC_ID: CALLER
+      SYNC_CATALOG: "${SYNC_CATALOG:?Deployment fehlt – über ./chaos.sh biz-* starten}"
+      SYNC_LEVELS: "${SYNC_LEVELS:-}"
+    depends_on: [inventory, billing, shipping]
+
+networks:
+  biznet:
+    name: biznet

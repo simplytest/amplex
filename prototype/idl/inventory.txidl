@@ -1,0 +1,21 @@
+// inventory.txidl – Beispiel-Contract (§4 des IDL-Vertrags).
+system INVENTORY {
+  sync = 2PC
+  mode = pseudoconversational
+  timeout = 5s
+
+  state StockReservation {
+    string orderId
+    string sku
+    int quantity
+    string reservationId
+  }
+  message Movement { string movementId, string sku, int quantity, string type }
+  message StockView { string sku, int available }
+
+  // Ein System hostet mehrere Programme/Module:
+  operation ReserveStock(string orderId, string sku, int qty) -> StockReservation
+  operation RecordMovement(string orderId, string sku, int qty) -> Movement
+  // Nur lesend -> op-genauer Sync-Level NONE (kein 2PC-Teilnehmer, E1):
+  operation ReadStock(string sku) -> StockView sync NONE
+}

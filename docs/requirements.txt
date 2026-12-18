@@ -1,0 +1,7 @@
+# Doku-Toolchain (Sphinx). Installation in ein lokales venv:
+#   python3 -m venv .venv
+#   .venv/bin/pip install -r docs/requirements.txt
+sphinx>=8,<10
+myst-parser>=3
+sphinx_rtd_theme>=3
+sphinxcontrib-mermaid>=1.0

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Sphinx-Build-Ausgabe (wird in CI neu erzeugt)
+docs/_build/
+
+# Laufzeit-Daten (WAL/Stores der Beispiele & Dienste)
+*.db
+*.sqlite
+*.sqlite3
+
+# macOS / Editor
+.DS_Store
+.vscode/
+
+# Lokale Tool-Artefakte
+.screenshots/
+.trae-html-share-packages/
