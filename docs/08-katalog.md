@@ -97,7 +97,7 @@ python3 -m txidl deploy --format json --out gen idl/*.txidl
 ```json
 "systems": {
     "billing": ["CreateInvoice"],
-    "inventory": ["ReserveStock", "RecordMovement"],
+    "inventory": ["ReserveStock", "RecordMovement", "ReadStock"],
     "shipping": ["CreateShipment"]
 }
 ```
@@ -116,7 +116,7 @@ PY
 
 ```text
 billing    hostet: CreateInvoice
-inventory  hostet: ReserveStock, RecordMovement
+inventory  hostet: ReserveStock, RecordMovement, ReadStock
 shipping   hostet: CreateShipment
 ```
 
